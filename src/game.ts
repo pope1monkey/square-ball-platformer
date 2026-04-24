@@ -45,15 +45,28 @@ export class Game {
     this.camera = new Camera(window.innerWidth, window.innerHeight);
     this.saveManager = new SaveManager();
     
+    const loginBtn = document.getElementById('login-button') as HTMLButtonElement;
+    const userStatus = document.getElementById('user-status') as HTMLDivElement;
+
     this.saveManager.onUserChanged = (user) => {
       this.userEmail = user ? user.email || 'User' : null;
-      this.saveManager.loadProgress().then(level => {
-        if (level > 0) {
-          this.currentLevel = level;
-          this.initLevel();
-        }
-      });
+      
+      if (user) {
+        loginBtn.style.display = 'none';
+        userStatus.innerText = `Logged in as: ${this.userEmail}`;
+        this.saveManager.loadProgress().then(level => {
+          if (level > 0) {
+            this.currentLevel = level;
+            this.initLevel();
+          }
+        });
+      } else {
+        loginBtn.style.display = 'block';
+        userStatus.innerText = 'Playing as Guest';
+      }
     };
+
+    loginBtn.addEventListener('click', () => this.saveManager.login());
 
     window.addEventListener('keydown', (e) => {
       if (e.code === 'KeyL') this.saveManager.login();
