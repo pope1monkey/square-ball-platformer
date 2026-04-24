@@ -73,7 +73,11 @@ export class Game {
 
   private nextLevel() {
     this.currentLevel++;
-    if (this.currentLevel > 3) this.currentLevel = 1;
+    if (this.currentLevel > 3) {
+      this.currentLevel = 1;
+    }
+    // Automatically save progress (local and cloud if logged in)
+    this.saveManager.saveProgress(this.currentLevel);
     this.restart();
   }
 
@@ -261,6 +265,10 @@ export class Game {
       this.ctx.font = '32px sans-serif';
       this.ctx.fillText('Press SPACE for Next Level', this.canvas.width / 2, this.canvas.height / 2 + 60);
       this.ctx.textAlign = 'left';
+    }
+  }
+}
+
     }
   }
 }
