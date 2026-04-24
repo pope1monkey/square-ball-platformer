@@ -4,7 +4,6 @@ export class Camera {
   public scale: number = 1;
   public canvasWidth: number;
   public canvasHeight: number;
-  private lerpFactor: number = 0.1;
 
   constructor(canvasWidth: number, canvasHeight: number) {
     this.canvasWidth = canvasWidth;

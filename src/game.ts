@@ -184,7 +184,7 @@ export class Game {
     requestAnimationFrame((time) => this.loop(time));
   }
 
-  private update(deltaTime: number) {
+  private update(_deltaTime: number) {
     if (this.gameState === 'complete') return;
     const oldKeys = this.keys.filter(k => !k.collected).length;
     this.player.update(this.input, this.platforms, this.keys, this.doors, this.boosters, this.arcs);
