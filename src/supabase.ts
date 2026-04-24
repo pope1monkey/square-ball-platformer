@@ -1,14 +1,9 @@
 import { createClient } from '@supabase/supabase-js'
 
-// Replace with your actual Supabase URL and Anon Key from your project dashboard
-const supabaseUrl = 'https://placeholder.supabase.co'
-const supabaseAnonKey = 'placeholder'
+// Real Supabase configuration
+const supabaseUrl = 'https://tiwshnvatbmbfqyzjvfd.supabase.co'
+const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRpd3NobnZhdGJtYmZxeXpqdmZkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY5OTEwMDksImV4cCI6MjA5MjU2NzAwOX0.atUgdSfSewtxukPsI8_CE6Apy4be73YpVx7nPYJvm4U'
 
-// Only create the client if we have real credentials
-const isConfigured = supabaseUrl !== 'https://placeholder.supabase.co'
-
-export const supabase = isConfigured 
-  ? createClient(supabaseUrl, supabaseAnonKey) 
-  : null
+export const supabase = createClient(supabaseUrl, supabaseAnonKey)
 
 export type { User } from '@supabase/supabase-js'
