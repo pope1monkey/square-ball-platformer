@@ -1,13 +1,24 @@
 export class Key {
+  public x: number;
+  public y: number;
+  public width: number;
+  public height: number;
+  public color: string;
   public collected: boolean = false;
 
   constructor(
-    public x: number,
-    public y: number,
-    public width: number = 20,
-    public height: number = 20,
-    public color: string = '#ecc94b' // Golden
-  ) {}
+    x: number,
+    y: number,
+    width: number = 20,
+    height: number = 20,
+    color: string = '#ecc94b' // Golden
+  ) {
+    this.x = x;
+    this.y = y;
+    this.width = width;
+    this.height = height;
+    this.color = color;
+  }
 
   draw(ctx: CanvasRenderingContext2D) {
     if (this.collected) return;

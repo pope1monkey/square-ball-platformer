@@ -1,11 +1,23 @@
 export class Goal {
+  public x: number;
+  public y: number;
+  public width: number;
+  public height: number;
+  public color: string;
+
   constructor(
-    public x: number,
-    public y: number,
-    public width: number = 50,
-    public height: number = 50,
-    public color: string = '#48bb78' // Green
-  ) {}
+    x: number,
+    y: number,
+    width: number = 50,
+    height: number = 50,
+    color: string = '#48bb78' // Green
+  ) {
+    this.x = x;
+    this.y = y;
+    this.width = width;
+    this.height = height;
+    this.color = color;
+  }
 
   draw(ctx: CanvasRenderingContext2D) {
     ctx.save();

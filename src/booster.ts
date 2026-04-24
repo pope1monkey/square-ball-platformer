@@ -1,15 +1,25 @@
 export class BoosterLauncher {
+  public x: number;
+  public y: number;
+  public width: number;
+  public height: number;
+  public power: number;
   public angle: number;
 
   constructor(
-    public x: number,
-    public y: number,
-    public width: number = 40,
-    public height: number = 40,
+    x: number,
+    y: number,
+    width: number = 40,
+    height: number = 40,
     initialAngle: number = -Math.PI / 2, // Default Up
-    public power: number = 18
+    power: number = 18
   ) {
+    this.x = x;
+    this.y = y;
+    this.width = width;
+    this.height = height;
     this.angle = initialAngle;
+    this.power = power;
   }
 
   updateAngle(delta: number) {

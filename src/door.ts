@@ -1,13 +1,24 @@
 export class Door {
+  public x: number;
+  public y: number;
+  public width: number;
+  public height: number;
+  public requiredColor: string;
   public unlocked: boolean = false;
 
   constructor(
-    public x: number,
-    public y: number,
-    public width: number = 40,
-    public height: number = 80,
-    public requiredColor: string = '#ecc94b'
-  ) {}
+    x: number,
+    y: number,
+    width: number = 40,
+    height: number = 80,
+    requiredColor: string = '#ecc94b'
+  ) {
+    this.x = x;
+    this.y = y;
+    this.width = width;
+    this.height = height;
+    this.requiredColor = requiredColor;
+  }
 
   draw(ctx: CanvasRenderingContext2D) {
     if (this.unlocked) return;

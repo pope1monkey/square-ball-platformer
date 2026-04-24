@@ -2,9 +2,14 @@ export class Camera {
   public x: number = 0;
   public y: number = 0;
   public scale: number = 1;
+  public canvasWidth: number;
+  public canvasHeight: number;
   private lerpFactor: number = 0.1;
 
-  constructor(public canvasWidth: number, public canvasHeight: number) {}
+  constructor(canvasWidth: number, canvasHeight: number) {
+    this.canvasWidth = canvasWidth;
+    this.canvasHeight = canvasHeight;
+  }
 
   fitToLevel(levelWidth: number, levelHeight: number, padding: number = 20) {
     const availableWidth = this.canvasWidth - padding * 2;
@@ -21,7 +26,7 @@ export class Camera {
     this.y = (this.canvasHeight - levelHeight * this.scale) / 2;
   }
 
-  update(targetX: number, targetY: number, targetWidth: number, targetHeight: number) {
+  update(_targetX: number, _targetY: number, _targetWidth: number, _targetHeight: number) {
     // No-op for static full-level camera, but kept for compatibility
   }
 
