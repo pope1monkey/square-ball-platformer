@@ -1,13 +1,29 @@
 export class ArcPlatform {
+  public x: number;
+  public y: number;
+  public radius: number;
+  public startAngle: number;
+  public endAngle: number;
+  public color: string;
+  public isHollow: boolean;
+
   constructor(
-    public x: number, // Center X
-    public y: number, // Center Y
-    public radius: number,
-    public startAngle: number,
-    public endAngle: number,
-    public color: string = '#718096',
-    public isHollow: boolean = true // If true, ball slides inside the arc
-  ) {}
+    x: number,
+    y: number,
+    radius: number,
+    startAngle: number,
+    endAngle: number,
+    color: string = '#718096',
+    isHollow: boolean = true
+  ) {
+    this.x = x;
+    this.y = y;
+    this.radius = radius;
+    this.startAngle = startAngle;
+    this.endAngle = endAngle;
+    this.color = color;
+    this.isHollow = isHollow;
+  }
 
   draw(ctx: CanvasRenderingContext2D) {
     ctx.save();
